@@ -21,9 +21,26 @@ assert.equal(manifest.version, pkg.version);
 const target = manifest.applications.zotero;
 assert.equal(target.strict_min_version, "11.0");
 assert.equal(target.strict_max_version, "11.*");
-const update = new URL(target.update_url);
-assert.equal(update.protocol, "https:");
-assert.equal(update.hostname, "zotero-magpie.invalid");
+const releases = "https://github.com/MaiM1ng/zotero-magpie-translator/releases";
+assert.equal(target.update_url, releases + "/latest/download/update.json");
+const feed = JSON.parse(readFileSync(dir + "/update.json", "utf8"));
+const { createHash } = require("node:crypto");
+const hash = createHash("sha512")
+  .update(readFileSync(dir + "/" + files[0]))
+  .digest("hex");
+assert.deepEqual(feed.addons[id].updates, [
+  {
+    version: pkg.version,
+    update_link: `${releases}/download/v${pkg.version}/${files[0]}`,
+    update_hash: "sha512:" + hash,
+    applications: {
+      zotero: {
+        strict_min_version: target.strict_min_version,
+        strict_max_version: target.strict_max_version,
+      },
+    },
+  },
+]);
 const rootURI = "jar:file:///test.xpi!/";
 let handler, pane;
 const context = vm.createContext({

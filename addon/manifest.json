@@ -6,7 +6,7 @@
   "applications": {
     "zotero": {
       "id": "__addonID__",
-      "update_url": "https://zotero-magpie.invalid/update.json",
+      "update_url": "__updateURL__",
       "strict_min_version": "11.0",
       "strict_max_version": "11.*"
     }

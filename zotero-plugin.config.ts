@@ -1,7 +1,12 @@
 import { copyFile } from "node:fs/promises";
 import { defineConfig } from "zotero-plugin-scaffold";
 import pkg from "./package.json";
+const releases = pkg.repository.replace(/\.git$/, "") + "/releases";
+const updateURL = releases + "/latest/download/update.json";
+
 export default defineConfig({
+  updateURL,
+  xpiDownloadLink: `${releases}/download/v${pkg.version}/${pkg.name}.xpi`,
   source: ["src", "addon"],
   dist: ".scaffold/build",
   name: pkg.config.addonName,
@@ -16,7 +21,7 @@ export default defineConfig({
       "build:copyAssets": ({ config }) =>
         copyFile("LICENSE", `${config.dist}/addon/LICENSE`),
     },
-    define: { ...pkg.config, buildVersion: pkg.version },
+    define: { ...pkg.config, updateURL, buildVersion: pkg.version },
     esbuildOptions: [
       {
         entryPoints: ["src/index.ts"],

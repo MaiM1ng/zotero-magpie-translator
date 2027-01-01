@@ -1,6 +1,6 @@
 # Magpie Translator for Zotero · 喜鹊翻译
 
-[**下载 v0.1.3 安装包（.xpi）**](https://github.com/MaiM1ng/zotero-magpie-translator/releases/download/v0.1.3/zotero-magpie-translator-0.1.3.xpi) · [最新版本与更新说明](https://github.com/MaiM1ng/zotero-magpie-translator/releases/latest) · [反馈问题](https://github.com/MaiM1ng/zotero-magpie-translator/issues)
+[**下载最新版安装包（.xpi）**](https://github.com/MaiM1ng/zotero-magpie-translator/releases/latest/download/zotero-magpie-translator.xpi) · [最新版本与更新说明](https://github.com/MaiM1ng/zotero-magpie-translator/releases/latest) · [反馈问题](https://github.com/MaiM1ng/zotero-magpie-translator/issues)
 
 A lightweight AI translation and explanation plugin for Zotero, supporting Magpie and OpenAI-compatible APIs.
 
@@ -14,7 +14,9 @@ A lightweight AI translation and explanation plugin for Zotero, supporting Magpi
 2. 在 Zotero 中打开 **工具 → 插件**，点击右上角齿轮，选择 **从文件安装插件**。
 3. 选中下载的 `.xpi` 文件并确认安装。安装后打开 **设置 → Magpie Translator** 配置模型。
 
-**更新旧版**时，按上述步骤安装新版即可保留原有设置，无需先卸载 Zotero Magpie。当前版本需手动更新。
+**从 v0.1.3 或更早版本升级**，请手动覆盖安装一次 v0.1.4 或更新版本。无需卸载旧版，原有设置会保留。
+
+**从 v0.1.4 起**，Zotero 会按插件更新设置从 GitHub Releases 检查新版。也可以在插件管理器的齿轮菜单中手动检查更新。只需安装 `.xpi`，同一发布页的 `update.json` 供 Zotero 读取。
 
 ## 配置模型
 
