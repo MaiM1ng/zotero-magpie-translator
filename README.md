@@ -40,3 +40,7 @@ npm run build
 安装包位于 `.scaffold/build/zotero-magpie-translator.xpi`。在 macOS 的文件选择窗口按 `⌘ ⇧ G` 可以直接输入目录路径。
 
 项目使用 TypeScript 和 [zotero-plugin-scaffold](https://github.com/zotero-plugin-dev/zotero-plugin-scaffold)。`npm test` 使用模拟响应，无需真实密钥。`npm run build` 执行类型检查、打包并模拟插件启动与卸载。开发调试时建议使用独立的 Zotero 配置。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。Copyright © 2027 MaiM1ng.

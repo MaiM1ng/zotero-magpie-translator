@@ -1,5 +1,5 @@
 const { execFileSync } = require("node:child_process");
-const { readdirSync } = require("node:fs");
+const { readdirSync, readFileSync } = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const dir = ".scaffold/build";
@@ -10,6 +10,7 @@ const read = (path) =>
     encoding: "utf8",
   });
 const manifest = JSON.parse(read("manifest.json"));
+assert.equal(read("LICENSE"), readFileSync("LICENSE", "utf8"));
 const pkg = require("../package.json");
 const id = manifest.applications.zotero.id;
 assert.equal(id, pkg.config.addonID);

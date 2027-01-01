@@ -1,3 +1,4 @@
+import { copyFile } from "node:fs/promises";
 import { defineConfig } from "zotero-plugin-scaffold";
 import pkg from "./package.json";
 export default defineConfig({
@@ -11,6 +12,10 @@ export default defineConfig({
     fluent: { dts: false },
     makeManifest: { enable: false },
     assets: ["addon/**/*.*"],
+    hooks: {
+      "build:copyAssets": ({ config }) =>
+        copyFile("LICENSE", `${config.dist}/addon/LICENSE`),
+    },
     define: { ...pkg.config, buildVersion: pkg.version },
     esbuildOptions: [
       {
