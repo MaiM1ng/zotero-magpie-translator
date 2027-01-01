@@ -1,0 +1,42 @@
+# Magpie Translator for Zotero · 喜鹊翻译
+
+A lightweight AI translation and explanation plugin for Zotero, supporting Magpie and OpenAI-compatible APIs.
+
+在 Zotero 11 的 PDF 阅读器里选中一段文字，点击 **翻译** 或 **解释**，就能在阅读器右下角查看结果。翻译和解释可以分别选择模型、编辑提示词。生成过程中可以停止，也可以复制结果。
+
+## 安装
+
+目前需要从源码构建。按下方[构建步骤](#从源码构建)生成 `zotero-magpie-translator.xpi`，然后在 Zotero 中打开 **工具 → 插件 → 齿轮菜单 → 从文件安装插件**，选择该文件。
+
+已安装旧版 Zotero Magpie 的用户可以直接覆盖安装。插件 ID 和设置存储位置保持不变。当前版本需要手动更新。
+
+## 配置模型
+
+打开 **Zotero 设置 → Magpie Translator**，选择一种服务。
+
+| 服务 | 配置方法 |
+| --- | --- |
+| 本机 [Magpie](https://github.com/yetone/magpie) | 启动 Magpie，确认网关端口（默认 `3425`）。插件会自动获取模型，也可以点击「获取模型」刷新。 |
+| 自定义 API | 使用支持 OpenAI Chat Completions 的服务。填写包含 API 路径的 Base URL，例如 `https://api.example.com/v1`，按需填写 API Key。远程服务须使用 HTTPS。 |
+
+分别选择**翻译模型**和**解释模型**，点击 **保存并使用此服务**。服务不支持列出模型时，可直接填写模型 ID。打开一篇能选中文字的 PDF 即可试用。
+
+## 数据与隐私
+
+- 打开本机 Magpie 设置页时会查询网关和模型列表。只有点击翻译或解释时才会发送选区和提示词。
+- 本机网关可能将选区转发给云端模型。处理未公开文献前，请确认所选服务和路由。请求失败时插件不会自动切换后端。
+- 自定义 API Key 按 Base URL 保存在 Zotero 登录管理器中，可以在设置页删除。
+
+## 从源码构建
+
+准备 Node.js 24 或 26、npm 和 `unzip`。在项目根目录执行以下命令。
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run build
+```
+
+安装包位于 `.scaffold/build/zotero-magpie-translator.xpi`。在 macOS 的文件选择窗口按 `⌘ ⇧ G` 可以直接输入目录路径。
+
+项目使用 TypeScript 和 [zotero-plugin-scaffold](https://github.com/zotero-plugin-dev/zotero-plugin-scaffold)。`npm test` 使用模拟响应，无需真实密钥。`npm run build` 执行类型检查、打包并模拟插件启动与卸载。开发调试时建议使用独立的 Zotero 配置。

@@ -1,0 +1,10 @@
+node_modules/
+.scaffold/
+.env
+.env.*
+dist/
+.DS_Store
+*.xpi
+
+# Local investigation notes
+/RESEARCH.md

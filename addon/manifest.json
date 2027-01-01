@@ -1,0 +1,14 @@
+{
+  "manifest_version": 2,
+  "name": "__addonName__",
+  "version": "__buildVersion__",
+  "description": "在阅读器内翻译和解释选中文本，支持 Magpie 与 OpenAI 兼容服务。",
+  "applications": {
+    "zotero": {
+      "id": "__addonID__",
+      "update_url": "https://zotero-magpie.invalid/update.json",
+      "strict_min_version": "11.0",
+      "strict_max_version": "11.*"
+    }
+  }
+}

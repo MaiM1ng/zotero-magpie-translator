@@ -1,0 +1,33 @@
+{
+  "name": "zotero-magpie-translator",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "config": {
+    "addonName": "Magpie Translator for Zotero",
+    "addonID": "zotero-magpie@local.example",
+    "addonRef": "magpie",
+    "addonInstance": "MagpieReader"
+  },
+  "scripts": {
+    "start": "zotero-plugin serve",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.cjs",
+    "build": "npm run typecheck && zotero-plugin build && node tests/package.cjs"
+  },
+  "overrides": {
+    "zotero-types": {
+      "epubjs": "0.3.93",
+      "pdfjs-dist": "4.10.38"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "prettier": "^3.10.3",
+    "typescript": "5.9",
+    "zotero-plugin-scaffold": "^1.0.0-beta.5",
+    "zotero-types": "^4.1.3"
+  },
+  "description": "A lightweight AI translation and explanation plugin for Zotero, supporting Magpie and OpenAI-compatible APIs.",
+  "repository": "https://github.com/MaiM1ng/zotero-magpie-translator.git"
+}
